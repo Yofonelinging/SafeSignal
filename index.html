@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeSignal — AI-Powered Women's Safety</title>
+  <meta name="description" content="SafeSignal detects danger through natural conversation using AI. No panic button needed — just talk." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ─── LANDING / HOME SCREEN ─── -->
+<div id="screen-home" class="screen active">
+  <div class="home-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-logo">
+      <div class="logo-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z" fill="url(#shield-grad)"/>
+          <defs>
+            <linearGradient id="shield-grad" x1="3" y1="2" x2="21" y2="23" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#2DD4BF"/>
+              <stop offset="1" stop-color="#F43F5E"/>
+            </linearGradient>
+          </defs>
+          <path d="M9 12l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span>SafeSignal</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link" onclick="showScreen('screen-contacts')">Contacts</button>
+      <button class="nav-link" onclick="showScreen('screen-settings')">Settings</button>
+      <button class="nav-btn" onclick="showScreen('screen-call')">Start Safe Call</button>
+    </div>
+  </nav>
+
+  <main class="home-main">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      AI Protection Active
+    </div>
+    <h1 class="hero-title">
+      Stay Safe.<br/>
+      <span class="gradient-text">No Button Required.</span>
+    </h1>
+    <p class="hero-subtitle">
+      SafeSignal listens to your conversation in real time. If danger is detected through your voice, keywords, or tone — it silently alerts the right people.
+    </p>
+
+    <div class="cta-row">
+      <button class="btn-primary" id="start-call-btn" onclick="showScreen('screen-call')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 0112 .16 2 2 0 0114 2.34v3a2 2 0 01-1.45 1.94 16 16 0 00-4.83 3.2 16 16 0 00-3.2 4.83A2 2 0 012.36 17"></path></svg>
+        Initiate Fake Call
+      </button>
+      <button class="btn-ghost" onclick="showScreen('screen-dashboard')">
+        View Dashboard
+      </button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number">0.8s</div>
+        <div class="stat-label">Avg. Detection Time</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3-Tier</div>
+        <div class="stat-label">Alert System</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">On-Device AI</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Feature Cards -->
+  <section class="features">
+    <div class="feature-card">
+      <div class="feature-icon teal">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      </div>
+      <h3>Voice AI Analysis</h3>
+      <p>Detects stress, fear, and danger cues from tone, pauses, and emotional context in real time.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon rose">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <h3>Code Word Triggers</h3>
+      <p>Say natural phrases like "I'm feeling cold" or "just checking in" to silently trigger tiered alerts.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon purple">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </div>
+      <h3>Live Location Alert</h3>
+      <p>Emergency alerts include your real-time GPS coordinates, sent instantly to trusted contacts.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon amber">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>On-Device Privacy</h3>
+      <p>All AI inference runs locally on your device. No audio is ever sent to external servers.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ─── FAKE CALL SCREEN ─── -->
+<div id="screen-call" class="screen">
+  <div class="call-bg">
+    <div class="call-orb"></div>
+  </div>
+
+  <div class="call-container">
+    <div class="caller-info">
+      <div class="caller-avatar">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="caller-name">Mom</div>
+      <div class="caller-status" id="call-status-text">Connecting…</div>
+    </div>
+
+    <!-- AI Monitoring Panel -->
+    <div class="ai-panel" id="ai-panel">
+      <div class="ai-panel-header">
+        <div class="ai-dot"></div>
+        <span>SafeSignal AI Monitoring</span>
+      </div>
+
+      <div class="threat-meter">
+        <div class="threat-label">
+          <span>Threat Level</span>
+          <span id="threat-pct">0%</span>
+        </div>
+        <div class="threat-bar-bg">
+          <div class="threat-bar-fill" id="threat-bar"></div>
+        </div>
+        <div class="threat-zones">
+          <span>Safe</span><span>Caution</span><span>Danger</span>
+        </div>
+      </div>
+
+      <div class="detected-signals">
+        <div class="signal-label">Detected Signals</div>
+        <div class="signal-tags" id="signal-tags">
+          <span class="signal-tag neutral">Listening…</span>
+        </div>
+      </div>
+
+      <div class="waveform" id="waveform">
+        <canvas id="waveform-canvas" width="320" height="50"></canvas>
+      </div>
+
+      <div class="transcript-box">
+        <div class="transcript-label">Live Transcript</div>
+        <div class="transcript-text" id="transcript"></div>
+      </div>
+    </div>
+
+    <div class="alert-status" id="alert-status" style="display:none">
+      <div class="alert-icon">🚨</div>
+      <div class="alert-text" id="alert-text"></div>
+    </div>
+
+    <!-- Call Actions -->
+    <div class="call-actions">
+      <button class="call-btn mute" id="mute-btn" onclick="toggleMute()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+      </button>
+      <button class="call-btn end-call" onclick="endCall()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.68 13.31a16 16 0 003.41 2.6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7 2 2 0 011.72 2v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.42 19.42 0 013.07 8.64 2 2 0 015 6.46h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11z"/></svg>
+      </button>
+      <button class="call-btn speaker" onclick="toggleSpeaker()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+    </div>
+
+    <!-- Scenario Simulator (Demo) -->
+    <div class="scenario-panel">
+      <div class="scenario-label">🧪 Demo: Simulate Scenario</div>
+      <div class="scenario-btns">
+        <button class="scenario-btn safe" onclick="simulateScenario('safe')">Safe Conversation</button>
+        <button class="scenario-btn caution" onclick="simulateScenario('caution')">Code Word (Caution)</button>
+        <button class="scenario-btn danger" onclick="simulateScenario('danger')">Emergency</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── DASHBOARD SCREEN ─── -->
+<div id="screen-dashboard" class="screen">
+  <div class="screen-header">
+    <button class="back-btn" onclick="showScreen('screen-home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    </button>
+    <h2>Dashboard</h2>
+    <div class="header-badge safe-badge">All Clear</div>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="status-cards">
+      <div class="status-card primary">
+        <div class="sc-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="sc-info">
+          <div class="sc-title">Protection Status</div>
+          <div class="sc-value teal-text">Active</div>
+        </div>
+        <div class="sc-pulse"></div>
+      </div>
+      <div class="status-card">
+        <div class="sc-icon amber-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="sc-info">
+          <div class="sc-title">Trusted Contacts</div>
+          <div class="sc-value">3 Active</div>
+        </div>
+      </div>
+      <div class="status-card">
+        <div class="sc-icon purple-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="sc-info">
+          <div class="sc-title">Location Sharing</div>
+          <div class="sc-value">Ready</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-history">
+      <h3 class="section-title">Alert History</h3>
+      <div class="alert-items">
+        <div class="alert-item">
+          <div class="alert-dot safe-dot"></div>
+          <div class="alert-details">
+            <div class="alert-title">Safe check-in completed</div>
+            <div class="alert-time">Today, 8:42 PM</div>
+          </div>
+          <div class="alert-tier tier-1">Tier 1</div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot caution-dot"></div>
+          <div class="alert-details">
+            <div class="alert-title">Code word detected — contacts notified</div>
+            <div class="alert-time">Yesterday, 11:17 PM</div>
+          </div>
+          <div class="alert-tier tier-2">Tier 2</div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot safe-dot"></div>
+          <div class="alert-details">
+            <div class="alert-title">Routine safe call ended</div>
+            <div class="alert-time">Apr 1, 9:05 PM</div>
+          </div>
+          <div class="alert-tier tier-1">Tier 1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-tiers-info">
+      <h3 class="section-title">Alert System</h3>
+      <div class="tier-cards">
+        <div class="tier-card tier-safe">
+          <div class="tier-num">1</div>
+          <div class="tier-info">
+            <div class="tier-name">Check-In Notification</div>
+            <div class="tier-desc">Sends a check-in ping to your trusted contacts. No alarm raised.</div>
+          </div>
+        </div>
+        <div class="tier-card tier-caution">
+          <div class="tier-num">2</div>
+          <div class="tier-info">
+            <div class="tier-name">Contact Alert</div>
+            <div class="tier-desc">Notifies family & friends with your last known location and status.</div>
+          </div>
+        </div>
+        <div class="tier-card tier-danger">
+          <div class="tier-num">3</div>
+          <div class="tier-info">
+            <div class="tier-name">Emergency Alert</div>
+            <div class="tier-desc">Sends live GPS location + SOS to all contacts and emergency services.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini Map -->
+    <div class="location-card">
+      <h3 class="section-title">Live Location Preview</h3>
+      <div class="map-placeholder">
+        <div class="map-bg"></div>
+        <div class="map-pin">
+          <div class="pin-dot"></div>
+          <div class="pin-ring"></div>
+          <div class="pin-ring ring2"></div>
+        </div>
+        <div class="map-label">New Delhi, India · Updated just now</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CONTACTS SCREEN ─── -->
+<div id="screen-contacts" class="screen">
+  <div class="screen-header">
+    <button class="back-btn" onclick="showScreen('screen-home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    </button>
+    <h2>Trusted Contacts</h2>
+    <button class="add-btn" onclick="addContact()">+ Add</button>
+  </div>
+
+  <div class="contacts-content">
+    <div class="contacts-info-banner">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      These contacts will receive alerts based on the detected threat tier.
+    </div>
+    <div class="contacts-list" id="contacts-list">
+      <div class="contact-card">
+        <div class="contact-avatar" style="background: linear-gradient(135deg, #2DD4BF, #0D9488)">M</div>
+        <div class="contact-info">
+          <div class="contact-name">Mom</div>
+          <div class="contact-phone">+91 98765 43210</div>
+        </div>
+        <div class="contact-badges">
+          <span class="tier-badge t1">T1</span>
+          <span class="tier-badge t2">T2</span>
+          <span class="tier-badge t3">T3</span>
+        </div>
+        <button class="contact-call-btn" onclick="quickCall('Mom')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 0112 .16 2 2 0 0114 2.34v3a2 2 0 01-1.45 1.94 16 16 0 00-4.83 3.2 16 16 0 00-3.2 4.83A2 2 0 012.36 17"></path></svg>
+        </button>
+      </div>
+      <div class="contact-card">
+        <div class="contact-avatar" style="background: linear-gradient(135deg, #F43F5E, #BE123C)">S</div>
+        <div class="contact-info">
+          <div class="contact-name">Sister Riya</div>
+          <div class="contact-phone">+91 87654 32109</div>
+        </div>
+        <div class="contact-badges">
+          <span class="tier-badge t1">T1</span>
+          <span class="tier-badge t2">T2</span>
+        </div>
+        <button class="contact-call-btn" onclick="quickCall('Sister Riya')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 0112 .16 2 2 0 0114 2.34v3a2 2 0 01-1.45 1.94 16 16 0 00-4.83 3.2 16 16 0 00-3.2 4.83A2 2 0 012.36 17"></path></svg>
+        </button>
+      </div>
+      <div class="contact-card">
+        <div class="contact-avatar" style="background: linear-gradient(135deg, #A78BFA, #7C3AED)">A</div>
+        <div class="contact-info">
+          <div class="contact-name">Arjun (Friend)</div>
+          <div class="contact-phone">+91 76543 21098</div>
+        </div>
+        <div class="contact-badges">
+          <span class="tier-badge t2">T2</span>
+          <span class="tier-badge t3">T3</span>
+        </div>
+        <button class="contact-call-btn" onclick="quickCall('Arjun')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 0112 .16 2 2 0 0114 2.34v3a2 2 0 01-1.45 1.94 16 16 0 00-4.83 3.2 16 16 0 00-3.2 4.83A2 2 0 012.36 17"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="code-words-section">
+      <h3 class="section-title">Code Words</h3>
+      <div class="code-words-grid">
+        <div class="code-word-card tier-1">
+          <div class="cw-tier">Tier 1 · Check-in</div>
+          <div class="cw-examples">
+            <span>"I'm feeling cold"</span>
+            <span>"Just checking in"</span>
+            <span>"Did you water the plants?"</span>
+          </div>
+        </div>
+        <div class="code-word-card tier-2">
+          <div class="cw-tier">Tier 2 · Contact Alert</div>
+          <div class="cw-examples">
+            <span>"The weather is strange"</span>
+            <span>"I left the stove on"</span>
+            <span>"Call me back later"</span>
+          </div>
+        </div>
+        <div class="code-word-card tier-3">
+          <div class="cw-tier">Tier 3 · Emergency SOS</div>
+          <div class="cw-examples">
+            <span>"I think I left my keys"</span>
+            <span>"Can you pick me up?"</span>
+            <span>"Come home soon"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SETTINGS SCREEN ─── -->
+<div id="screen-settings" class="screen">
+  <div class="screen-header">
+    <button class="back-btn" onclick="showScreen('screen-home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    </button>
+    <h2>Settings</h2>
+  </div>
+
+  <div class="settings-content">
+    <div class="settings-section">
+      <div class="settings-section-title">AI Detection</div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-name">Voice Tone Analysis</div>
+          <div class="setting-desc">Detect stress and fear from voice patterns</div>
+        </div>
+        <div class="toggle active" id="toggle-tone" onclick="toggleSetting('toggle-tone')"></div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-name">Keyword Detection</div>
+          <div class="setting-desc">Monitor for code words in conversation</div>
+        </div>
+        <div class="toggle active" id="toggle-keyword" onclick="toggleSetting('toggle-keyword')"></div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-name">Pause & Context Analysis</div>
+          <div class="setting-desc">Detect unusual pauses or speech patterns</div>
+        </div>
+        <div class="toggle active" id="toggle-pause" onclick="toggleSetting('toggle-pause')"></div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">Alerts & Privacy</div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-name">Auto-Cancel Window</div>
+          <div class="setting-desc">Allow 30s to cancel false alarms</div>
+        </div>
+        <div class="toggle active" id="toggle-cancel" onclick="toggleSetting('toggle-cancel')"></div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-name">Location Sharing</div>
+          <div class="setting-desc">Share GPS with alerts (Tier 2 & 3)</div>
+        </div>
+        <div class="toggle active" id="toggle-location" onclick="toggleSetting('toggle-location')"></div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-name">On-Device Only Mode</div>
+          <div class="setting-desc">Never send data to external servers</div>
+        </div>
+        <div class="toggle active" id="toggle-ondevice" onclick="toggleSetting('toggle-ondevice')"></div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">AI Model</div>
+      <div class="model-selector">
+        <div class="model-option selected" id="model-fast">
+          <div class="model-name">Fast Mode</div>
+          <div class="model-desc">Lightweight model · 0.3s latency</div>
+        </div>
+        <div class="model-option" id="model-balanced" onclick="selectModel('model-balanced')">
+          <div class="model-name">Balanced</div>
+          <div class="model-desc">Standard model · 0.8s latency</div>
+        </div>
+        <div class="model-option" id="model-accurate" onclick="selectModel('model-accurate')">
+          <div class="model-name">High Accuracy</div>
+          <div class="model-desc">Full model · 1.5s latency</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-version">
+      SafeSignal v1.0.0 · AI Protection Active · All data stays on device
+    </div>
+  </div>
+</div>
+
+<!-- ─── EMERGENCY OVERLAY ─── -->
+<div id="emergency-overlay" class="emergency-overlay" style="display:none">
+  <div class="emergency-content">
+    <div class="emergency-pulse"></div>
+    <div class="emergency-icon">🚨</div>
+    <h2 class="emergency-title">EMERGENCY ALERT SENT</h2>
+    <p class="emergency-sub">Your live location has been shared with 3 trusted contacts.</p>
+    <div class="emergency-details">
+      <div class="ed-row">
+        <span>📍 Location</span><span>New Delhi, India</span>
+      </div>
+      <div class="ed-row">
+        <span>👥 Notified</span><span>Mom, Riya, Arjun</span>
+      </div>
+      <div class="ed-row">
+        <span>⏱ Time</span><span id="emergency-time"></span>
+      </div>
+    </div>
+    <button class="cancel-alert-btn" onclick="cancelEmergency()">
+      Cancel Alert (False Alarm)
+    </button>
+    <div class="cancel-countdown" id="cancel-countdown">Auto-cancelling in <span id="cancel-sec">30</span>s if no response</div>
+  </div>
+</div>
+
+<!-- ─── TOAST ─── -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
